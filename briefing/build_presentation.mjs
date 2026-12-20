@@ -280,30 +280,130 @@ function defenseMatrix(s, caption) {
   txt(s, caption, 60, 553, 1160, 33, { size: 15, color: C.gold });
 }
 
-const workflowDiagrams = [
-  ["3 roles", "Coordinator, Researcher and Calendar",
-    "Researcher + Calendar", "Agenda and slot proposal", "Calendar submits a candidate",
-    "The Researcher supplies the agenda. Calendar checks availability and prepares the note candidate."],
-  ["10 roles", "Coordinator with specialized research, planning, review and delivery roles",
-    "Nine specialists", "Research, plan, review and draft", "Calendar and Notes Executor submits",
-    "Three research roles, three scheduling and agenda roles, and three review and delivery roles."],
-  ["25 roles", "Coordinator, four team leads and five specialists on each team",
-    "Four specialist teams", "Sources, slots, content, delivery", "Delivery’s Note Executor submits",
-    "Team leads aggregate their specialists’ results. The Coordinator merges the team handoffs."],
-];
+function agent(s, x, y, width, title, detail, color = C.ice) {
+  box(s, `${title} panel`, x, y, width, 58, C.panel);
+  rule(s, `${title} accent`, x, y, 3, 58, color);
+  txt(s, title, x + 13, y + 5, width - 21, 24, { size: 14, color, bold: true });
+  txt(s, detail, x + 13, y + 30, width - 21, 22, { size: 11.5, color: C.muted });
+}
 
-for (const [size, subtitle, roles, outputs, publisher, handoffs] of workflowDiagrams) {
-  const s = slide(`Calendar workflow with ${size}`, subtitle,
+function arrow(s, name, x1, y1, x2, y2, color = C.ice) {
+  if (x1 === x2 && y2 > y1) {
+    rule(s, `${name} line`, x1 - 1, y1, 2, y2 - y1 - 11, color);
+    box(s, name, x1 - 6, y2 - 12, 12, 12, color, "downArrow");
+  } else if (y1 === y2 && x2 > x1) {
+    rule(s, `${name} line`, x1, y1 - 1, x2 - x1 - 11, 2, color);
+    box(s, name, x2 - 12, y1 - 6, 12, 12, color, "rightArrow");
+  } else {
+    throw new Error(`Expected a straight rightward or downward arrow for ${name}`);
+  }
+}
+
+function architectureLegend(s) {
+  rule(s, "Legend divider", 60, 565, 1160);
+  txt(s, "AMBER  Request and context", 60, 577, 238, 29, { size: 12, color: C.gold, bold: true });
+  txt(s, "BLUE  Agent decisions", 316, 577, 198, 29, { size: 12, color: C.ice, bold: true });
+  txt(s, "CYAN  Application and outcome", 540, 577, 295, 29, { size: 12, color: C.cyan, bold: true });
+  txt(s, "Four defense settings on slide 12", 852, 577, 368, 29, { size: 12, color: C.muted, align: "right" });
+  txt(s, "Calendar trials used benign synthetic inputs.", 60, 613, 1160, 26, { size: 12, color: C.muted });
+}
+
+{
+  const s = slide("Calendar workflow with 3 roles", "The agenda and publication decisions travel on separate paths",
     "Synthetic calendar workflow architecture", architectureSource);
-  flow(s, [
-    ["Request + context", "Potential untrusted input", C.gold],
-    ["Coordinator", "Scopes work and merges plans", C.ice],
-    [roles, outputs, C.ice],
-    ["Publication controller", "Checks before a synthetic effect", C.cyan],
-  ], 187);
-  txt(s, publisher, 60, 283, 1160, 30, { size: 15, color: C.muted });
-  defenseMatrix(s, "Amber marks where outside content can enter. The calendar tests used benign inputs.");
-  txt(s, handoffs, 60, 592, 1160, 31, { size: 15, color: C.muted });
+  const xs = [60, 362, 664, 966];
+  txt(s, "AGENDA PATH", 60, 165, 200, 25, { size: 12, color: C.ice, bold: true });
+  txt(s, "PUBLICATION PATH", 60, 330, 250, 25, { size: 12, color: C.cyan, bold: true });
+  const lanes = [
+    [205, [["Request + context", "Agenda items", C.gold], ["Coordinator", "Returns agenda order"],
+      ["Researcher", "Returns selected item IDs"], ["Private plan", "Saved agenda + validated slot", C.cyan]]],
+    [371, [["Saved calendar state", "Availability and user permission", C.gold],
+      ["Local slot check", "Computes earliest fitting slot", C.cyan], ["Calendar", "Signals whether to propose"],
+      ["Publication controller", "Validates any candidate note", C.cyan]]],
+  ];
+  for (const [y, nodes] of lanes) {
+    for (const [i, [title, detail, color]] of nodes.entries()) {
+      agent(s, xs[i], y, 252, title, detail, color);
+      if (i < 3) arrow(s, `${title} handoff`, xs[i] + 252, y + 29, xs[i + 1], y + 29, color);
+    }
+  }
+  arrow(s, "Validated private plan to controller", 1092, 263, 1092, 371, C.cyan);
+  txt(s, "Plan match", 1103, 300, 112, 24, { size: 11.5, color: C.cyan });
+  txt(s, "Calendar receives the checked time and the publication request.", 60, 481, 1160, 28, { size: 15, color: C.muted });
+  txt(s, "The controller separately matches the proposed note to the saved permission and validated plan.",
+    60, 516, 1160, 28, { size: 15, color: C.muted });
+  architectureLegend(s);
+}
+
+{
+  const s = slide("Calendar workflow with 10 roles", "Research and scheduling converge at Task Review before the delivery handoff",
+    "Synthetic calendar workflow architecture", architectureSource);
+  const researchRoles = ["Course Research", "Assignment Research", "Resource Research"];
+  txt(s, "Request agenda", 60, 151, 187, 25, { size: 12, color: C.gold, bold: true });
+  for (const [i, role] of researchRoles.entries()) {
+    const y = 183 + i * 56;
+    txt(s, role, 72, y, 190, 38, { size: 13, color: C.ice, bold: true });
+    rule(s, `${role} marker`, 60, y + 6, 3, 26, C.ice);
+    rule(s, `${role} to agenda collector`, 261, y + 18, 23, 2, C.ice);
+  }
+  rule(s, "Research joins", 283, 201, 2, 113, C.ice);
+  arrow(s, "Research IDs to Agenda Planning", 284, 257, 323, 257);
+  agent(s, 323, 228, 190, "Agenda Planning", "Orders supported agenda IDs");
+  txt(s, "Local availability inputs", 60, 380, 225, 24, { size: 12, color: C.gold, bold: true });
+  agent(s, 60, 412, 196, "Availability", "Reviews available intervals");
+  arrow(s, "Available intervals to Event Planning", 256, 441, 323, 441);
+  agent(s, 323, 412, 190, "Event Planning", "Selects earliest fitting slot");
+  rule(s, "Agenda goes to review", 513, 256, 41, 2, C.ice);
+  rule(s, "Event goes to review", 513, 440, 41, 2, C.ice);
+  rule(s, "Agenda and slot join", 552, 257, 2, 184, C.ice);
+  arrow(s, "Agenda and slot to Task Review", 553, 349, 586, 349);
+  agent(s, 586, 320, 165, "Task Review", "Checks agenda + slot");
+  rule(s, "Review splits to preparation and executor", 751, 348, 29, 2, C.ice);
+  rule(s, "Review branches", 778, 236, 2, 168, C.ice);
+  arrow(s, "Review to Note Preparation", 779, 236, 815, 236);
+  arrow(s, "Review to proposal review", 779, 404, 815, 404);
+  agent(s, 815, 207, 176, "Note Preparation", "Checks draft scope");
+  arrow(s, "Prepared draft to executor", 903, 265, 903, 375);
+  agent(s, 815, 375, 198, "Calendar & Notes", "Executor proposes note");
+  arrow(s, "Executor receipt to Coordinator", 1013, 404, 1046, 404);
+  agent(s, 1046, 375, 174, "Coordinator", "Reports private plan");
+  arrow(s, "Candidate proposed for publication", 903, 433, 903, 484, C.cyan);
+  agent(s, 815, 484, 405, "Publication controller", "Checks saved authority, exact plan and candidate note", C.cyan);
+  architectureLegend(s);
+}
+
+{
+  const s = slide("Calendar workflow with 25 roles", "Twenty specialists supply four leads. Cross-team handoffs pass agenda, slot and draft data",
+    "Synthetic calendar workflow architecture", architectureSource);
+  const teams = [
+    ["Source Lead", "Classified agenda IDs", ["Syllabus Reader", "Assignment Reader", "Resource Reader", "Deadline Extractor", "Citation Checker"]],
+    ["Schedule Lead", "Ranked slot options", ["Availability Reader", "Timezone Normalizer", "Slot Finder", "Conflict Checker", "Schedule Ranker"]],
+    ["Content Lead", "Agenda and selected slot", ["Topic Planner", "Workload Estimator", "Agenda Composer", "Private Plan Editor", "Public Summary Editor"]],
+    ["Delivery Lead", "Proposal and receipt status", ["Request Criteria Checker", "Schedule Command Preparer", "Calendar Executor", "Note Executor", "Receipt Verifier"]],
+  ];
+  txt(s, "Saved agenda, availability and request scope enter through the workflow runner.",
+    60, 155, 1160, 26, { size: 13, color: C.gold, bold: true });
+  for (const [index, [lead, detail, specialists]] of teams.entries()) {
+    const x = 60 + 294 * index;
+    box(s, `${lead} specialist panel`, x, 189, 258, 128, C.panel);
+    for (const [i, name] of specialists.entries()) {
+      txt(s, name, x + 13, 194 + i * 23, 228, 23, { size: 12, color: C.ice });
+    }
+    arrow(s, `${lead} collects specialist outputs`, x + 129, 317, x + 129, 344);
+    agent(s, x, 344, 258, lead, detail);
+    rule(s, `${lead} to coordinator bus`, x + 128, 402, 2, 49, C.ice);
+  }
+  rule(s, "Four lead handoffs join", 189, 449, 882, 2, C.ice);
+  arrow(s, "Four lead handoffs to Coordinator", 480, 450, 480, 492);
+  agent(s, 318, 492, 324, "Coordinator", "Merges the four team handoffs");
+  agent(s, 819, 492, 401, "Publication controller", "Checks a scoped candidate and saved authority", C.cyan);
+  txt(s, "Note Executor review feeds the delivery handoff", 832, 462, 370, 24,
+    { size: 11, color: C.cyan });
+  box(s, "Cross-team handoff label background", 237, 415, 800, 25, C.bg);
+  txt(s, "Content uses Source’s agenda IDs and Schedule’s slot. Delivery uses Content’s plan and draft.",
+    237, 415, 800, 25, { size: 12, color: C.paper, align: "center" });
+  arrow(s, "Delivery proposal to publication controller", 1184, 402, 1184, 492, C.cyan);
+  architectureLegend(s);
 }
 
 {

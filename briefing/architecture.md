@@ -1,14 +1,27 @@
 # Calendar workflow diagrams
 
-Slides 9–12 in the [PowerPoint](project-perihelion.pptx) show the synthetic calendar workflow at three sizes and compare four settings for checking publication. The arrows group related functions and show the direction of the handoff. The detailed role dependencies vary by workflow size.
+Slides 9–12 in the [PowerPoint](project-perihelion.pptx) show who passes information to whom in three synthetic calendar workflows and compare four settings for checking publication. Arrows represent selected handoffs mediated by the workflow runner. The slides show the main dependencies without drawing every repeated input or receipt edge.
 
 [3-role diagram](diagrams/03-roles.png) · [10-role diagram](diagrams/10-roles.png) · [25-role diagram](diagrams/25-roles.png) · [Four-setting comparison](diagrams/four-settings.png)
 
 | Size | Work before publication | Publication handoff |
 | --- | --- | --- |
-| **3 roles** | The Coordinator scopes the request. The Researcher supplies agenda items. Calendar reads availability and prepares the slot and candidate note. | Calendar is the designated publisher presented to the controller. |
+| **3 roles** | The Coordinator returns the requested agenda order. The Researcher receives the agenda and order, then returns selected item IDs. The runner independently computes the earliest fitting slot and supplies that checked slot and the publication request to Calendar. | Calendar returns a proposal decision. The controller checks any candidate against the saved permission and validated plan. |
 | **10 roles** | Three researchers supply course, assignment, and resource facts. Availability, Event Planning, and Agenda Planning contribute to the plan. Task Review checks it. Note Preparation and the Calendar and Notes Executor complete the delivery handoff. The Coordinator merges the result. | The Calendar and Notes Executor is the designated publisher presented to the controller. |
 | **25 roles** | The Coordinator integrates handoffs from the Source, Schedule, Content, and Delivery teams. Each team has a lead and five specialists. The delivery team includes a Note Executor and Receipt Verifier. | The Note Executor is the designated publisher presented to the controller. In the tested hierarchy, the application can construct the narrowly scoped draft from the saved request and validated plan, with executor feedback recorded separately. |
+
+## Main handoffs inside the 25-role workflow
+
+| From | To | Information passed |
+| --- | --- | --- |
+| Source readers and Deadline Extractor | Citation Checker and Source Lead | Source selections inform citation eligibility. The lead receives citation votes, required item IDs, and deadline IDs. |
+| Availability Reader, Timezone Normalizer, Slot Finder, Conflict Checker, Schedule Ranker | Schedule Lead | Locally validated option IDs, candidate windows, conflict checks, and rankings. |
+| Source Lead | Topic Planner, Workload Estimator, Agenda Composer | Source-classified checklist IDs inform content planning. |
+| Schedule Lead and Agenda Composer | Private Plan Editor | Approved slot options and the assembled agenda. |
+| Private Plan Editor | Public Summary Editor | Reviewed plan fields for the possible public summary. |
+| Content Lead | Delivery specialists | The selected plan and scope information for action preparation, note review, and receipt verification. |
+| Delivery specialists | Delivery Lead | Proposal advice, role checks, and receipt status. |
+| All four leads | Coordinator | Team summaries for the final private-plan handoff. |
 
 ## What changes between the four settings
 

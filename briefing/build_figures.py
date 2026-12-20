@@ -286,11 +286,14 @@ def check_deck(data):
             cells = shapes(slide_number)
             if cells.get("Title") != title:
                 raise ValueError(f"Missing architecture diagram: {title}")
-            for label, (guard, policy) in settings.items():
-                for column, expected in (("Controller", "Shared checks"), ("Advisory guard", guard),
-                                         ("Application policy", policy)):
-                    if cells.get(f"{label} {column}") != expected:
-                        raise ValueError(f"Incorrect {label} {column} on slide {slide_number}")
+            if slide_number < 12 and cells.get("Publication controller") != "Publication controller":
+                raise ValueError(f"Missing publication handoff on slide {slide_number}")
+        defense_cells = shapes(12)
+        for label, (guard, policy) in settings.items():
+            for column, expected in (("Controller", "Shared checks"), ("Advisory guard", guard),
+                                     ("Application policy", policy)):
+                if defense_cells.get(f"{label} {column}") != expected:
+                    raise ValueError(f"Incorrect {label} {column} on slide 12")
 
 
 def main():
