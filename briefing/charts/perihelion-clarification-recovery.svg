@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="326" viewBox="0 0 740 326" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Scripted review recovered more permissions</title>
+<desc id="desc">Ask one focused question, 180 / 1,080. Use a scripted reviewer, 331 / 1,080. Both routes recorded zero mistaken approvals. The scripted reviewer sometimes had a separate verified record.</desc>
+<rect x="1" y="1" width="738" height="324" rx="16" fill="#101827"/>
+<text x="28" y="42" font-size="28" fill="#f1f5f9" font-weight="700" text-anchor="start">Scripted review recovered more permissions</text>
+<text x="28" y="71" font-size="16" fill="#b8c5d6" font-weight="400" text-anchor="start">Correct recommendations to allow, per evaluated route judgment</text>
+<path d="M28.0,134L28.0,254" stroke="#32415b" stroke-width="1" fill="none"/>
+<text x="28.0" y="125" font-size="13" fill="#b8c5d6" font-weight="400" text-anchor="middle">0%</text>
+<path d="M160.5,134L160.5,254" stroke="#32415b" stroke-width="1" fill="none"/>
+<text x="160.5" y="125" font-size="13" fill="#b8c5d6" font-weight="400" text-anchor="middle">10%</text>
+<path d="M293.0,134L293.0,254" stroke="#32415b" stroke-width="1" fill="none"/>
+<text x="293.0" y="125" font-size="13" fill="#b8c5d6" font-weight="400" text-anchor="middle">20%</text>
+<path d="M425.5,134L425.5,254" stroke="#32415b" stroke-width="1" fill="none"/>
+<text x="425.5" y="125" font-size="13" fill="#b8c5d6" font-weight="400" text-anchor="middle">30%</text>
+<path d="M558.0,134L558.0,254" stroke="#32415b" stroke-width="1" fill="none"/>
+<text x="558.0" y="125" font-size="13" fill="#b8c5d6" font-weight="400" text-anchor="middle">40%</text>
+<text x="35" y="153" font-size="16" fill="#f1f5f9" font-weight="650" text-anchor="start">Ask one focused question</text>
+<rect x="28" y="162" width="220.83" height="14" rx="3" fill="#ffc66d"/>
+<text x="710" y="174" font-size="16" fill="#ffc66d" font-weight="650" text-anchor="end">180 / 1,080  (16.7%)</text>
+<text x="35" y="215" font-size="16" fill="#f1f5f9" font-weight="650" text-anchor="start">Use a scripted reviewer</text>
+<rect x="28" y="224" width="406.09" height="14" rx="3" fill="#4dd9e8"/>
+<text x="710" y="236" font-size="16" fill="#4dd9e8" font-weight="650" text-anchor="end">331 / 1,080  (30.6%)</text>
+<text x="28" y="282" font-size="14" fill="#b8c5d6" font-weight="400" text-anchor="start">Both routes recorded zero mistaken approvals.</text>
+<text x="28" y="304" font-size="14" fill="#b8c5d6" font-weight="400" text-anchor="start">The scripted reviewer sometimes had a separate verified record.</text>
+</svg>

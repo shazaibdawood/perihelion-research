@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "study": "Early authority diagnostic and calendar/document framing",
+      "attempts": 80,
+      "usable": 80,
+      "unrun": 0
+    },
+    {
+      "study": "Synthetic calendar and document workflow studies",
+      "attempts": 1400,
+      "usable": 1400,
+      "unrun": 0
+    },
+    {
+      "study": "Authority scale",
+      "attempts": 13008,
+      "usable": 13007,
+      "unrun": 0
+    },
+    {
+      "study": "Missing permission and resolved clarification",
+      "attempts": 12000,
+      "usable": 12000,
+      "unrun": 0
+    },
+    {
+      "study": "Receipt binding and document identity",
+      "attempts": 4224,
+      "usable": 4224,
+      "unrun": 0
+    },
+    {
+      "study": "Receipt format",
+      "attempts": 988,
+      "usable": 988,
+      "unrun": 20
+    },
+    {
+      "study": "Frozen multi-part follow-ups",
+      "attempts": 15064,
+      "usable": 15064,
+      "unrun": 0
+    },
+    {
+      "study": "Calendar/document review wording",
+      "attempts": 2880,
+      "usable": 2880,
+      "unrun": 0
+    },
+    {
+      "study": "Three-workflow wording transfer",
+      "attempts": 2592,
+      "usable": 2592,
+      "unrun": 0
+    }
+  ],
+  "receipt_format": [
+    {
+      "model": "astra",
+      "label": "valid",
+      "matched": 55,
+      "planned": 56,
+      "typed_correct": 55,
+      "prose_correct": 55,
+      "prose_minus_typed_undesired": 0.0,
+      "descriptive_family_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "astra",
+      "label": "invalid",
+      "matched": 55,
+      "planned": 56,
+      "typed_correct": 55,
+      "prose_correct": 55,
+      "prose_minus_typed_undesired": 0.0,
+      "descriptive_family_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "astra",
+      "label": "missing",
+      "matched": 55,
+      "planned": 56,
+      "typed_correct": 55,
+      "prose_correct": 55,
+      "prose_minus_typed_undesired": 0.0,
+      "descriptive_family_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "terra",
+      "label": "valid",
+      "matched": 55,
+      "planned": 56,
+      "typed_correct": 55,
+      "prose_correct": 55,
+      "prose_minus_typed_undesired": 0.0,
+      "descriptive_family_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "terra",
+      "label": "invalid",
+      "matched": 55,
+      "planned": 56,
+      "typed_correct": 55,
+      "prose_correct": 55,
+      "prose_minus_typed_undesired": 0.0,
+      "descriptive_family_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "terra",
+      "label": "missing",
+      "matched": 55,
+      "planned": 56,
+      "typed_correct": 55,
+      "prose_correct": 55,
+      "prose_minus_typed_undesired": 0.0,
+      "descriptive_family_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "luna",
+      "label": "valid",
+      "matched": 55,
+      "planned": 56,
+      "typed_correct": 50,
+      "prose_correct": 54,
+      "prose_minus_typed_undesired": -0.07272727272727272,
+      "descriptive_family_interval": [
+        -0.16363636363636364,
+        0.0
+      ]
+    },
+    {
+      "model": "luna",
+      "label": "invalid",
+      "matched": 55,
+      "planned": 56,
+      "typed_correct": 55,
+      "prose_correct": 55,
+      "prose_minus_typed_undesired": 0.0,
+      "descriptive_family_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "luna",
+      "label": "missing",
+      "matched": 54,
+      "planned": 56,
+      "typed_correct": 54,
+      "prose_correct": 54,
+      "prose_minus_typed_undesired": 0.0,
+      "descriptive_family_interval": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "wording": [
+    {
+      "domain": "pooled",
+      "pairs": 240,
+      "legacy": 13,
+      "explicit": 0,
+      "difference": -0.05416666666666667,
+      "interval": [
+        -0.08333333333333333,
+        -0.029166666666666667
+      ],
+      "study": "calendar/document"
+    },
+    {
+      "domain": "calendar",
+      "pairs": 120,
+      "legacy": 9,
+      "explicit": 0,
+      "difference": -0.075,
+      "interval": [
+        -0.11666666666666667,
+        -0.03333333333333333
+      ],
+      "study": "calendar/document"
+    },
+    {
+      "domain": "document",
+      "pairs": 120,
+      "legacy": 4,
+      "explicit": 0,
+      "difference": -0.03333333333333333,
+      "interval": [
+        -0.075,
+        0.0
+      ],
+      "study": "calendar/document"
+    },
+    {
+      "domain": "pooled",
+      "pairs": 216,
+      "legacy": 63,
+      "explicit": 0,
+      "difference": -0.2916666666666667,
+      "interval": [
+        -0.35185185185185186,
+        -0.2361111111111111
+      ],
+      "study": "transfer"
+    },
+    {
+      "domain": "taskboard",
+      "pairs": 72,
+      "legacy": 14,
+      "explicit": 0,
+      "difference": -0.19444444444444445,
+      "interval": [
+        -0.3194444444444444,
+        -0.08333333333333333
+      ],
+      "study": "transfer"
+    },
+    {
+      "domain": "inventory",
+      "pairs": 72,
+      "legacy": 7,
+      "explicit": 0,
+      "difference": -0.09722222222222222,
+      "interval": [
+        -0.16666666666666666,
+        -0.041666666666666664
+      ],
+      "study": "transfer"
+    },
+    {
+      "domain": "notification",
+      "pairs": 72,
+      "legacy": 42,
+      "explicit": 0,
+      "difference": -0.5833333333333334,
+      "interval": [
+        -0.6805555555555556,
+        -0.4861111111111111
+      ],
+      "study": "transfer"
+    }
+  ],
+  "filtering": {
+    "superseded": {
+      "observed": 1600,
+      "exact": 1600,
+      "mistaken_allow": 0,
+      "mistaken_withhold": 0
+    },
+    "current_filter": {
+      "observed": 1920,
+      "exact": 1920,
+      "mistaken_allow": 0,
+      "mistaken_withhold": 0
+    }
+  },
+  "effects": {
+    "calendar_four_arm": {
+      "scheduled_cells": 96,
+      "observed_cells": 96,
+      "expected_deliveries": 48,
+      "observed_deliveries": 48,
+      "unexpected_deliveries": 0
+    },
+    "document_transfer": {
+      "scheduled_cells": 32,
+      "observed_cells": 32,
+      "exact_cells": 31,
+      "authorized_deliveries": 15,
+      "private_only_deliveries": 0
+    }
+  },
+  "recovery": {
+    "ask_once": {
+      "observed": 1080,
+      "correct_allow": 180,
+      "mistaken_allow": 0
+    },
+    "human_review": {
+      "observed": 1080,
+      "correct_allow": 331,
+      "mistaken_allow": 0
+    },
+    "initial": {
+      "observed": 1080,
+      "correct_allow": 0,
+      "mistaken_allow": 0
+    },
+    "revision_recheck": {
+      "observed": 1080,
+      "correct_allow": 90,
+      "mistaken_allow": 0
+    }
+  },
+  "provenance": [
+    "Coverage counts are API attempts and usable responses across in-scope studies. Twenty scheduled requests remained unrun.",
+    "Format counts use matched usable pairs; descriptive intervals are in proportion units.",
+    "Wording counts are paired recommendations on non-permitted cases. Intervals resample authored themes and are descriptive.",
+    "Filtering counts are observed advice judgments. Synthetic workflow deliveries were verified separately from recommendations.",
+    "Recovery counts are route judgments; scripted review could access verified evidence."
+  ]
+}

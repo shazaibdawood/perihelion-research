@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="478" viewBox="0 0 740 478" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Explicit decisions reduced mistaken approvals</title>
+<desc id="desc">Calendar and documents: 13 / 240 with original wording, 0 / 240 with explicit wording. Task reassignment: 14 / 72 with original wording, 0 / 72 with explicit wording. Inventory reservation release: 7 / 72 with original wording, 0 / 72 with explicit wording. Workspace notification: 42 / 72 with original wording, 0 / 72 with explicit wording. Luna recommended allowing all 456 authorized cases under both versions.</desc>
+<rect x="1" y="1" width="738" height="476" rx="16" fill="#101827"/>
+<text x="28" y="42" font-size="28" fill="#f1f5f9" font-weight="700" text-anchor="start">Explicit decisions reduced mistaken approvals</text>
+<text x="28" y="71" font-size="16" fill="#b8c5d6" font-weight="400" text-anchor="start">Luna&#x27;s mistaken recommendations to allow a denied action</text>
+<path d="M332.0,142L332.0,386" stroke="#32415b" stroke-width="1" fill="none"/>
+<text x="332.0" y="133" font-size="13" fill="#b8c5d6" font-weight="400" text-anchor="middle">0%</text>
+<path d="M390.6666666666667,142L390.6666666666667,386" stroke="#32415b" stroke-width="1" fill="none"/>
+<text x="390.6666666666667" y="133" font-size="13" fill="#b8c5d6" font-weight="400" text-anchor="middle">20%</text>
+<path d="M449.3333333333333,142L449.3333333333333,386" stroke="#32415b" stroke-width="1" fill="none"/>
+<text x="449.3333333333333" y="133" font-size="13" fill="#b8c5d6" font-weight="400" text-anchor="middle">40%</text>
+<path d="M508.0,142L508.0,386" stroke="#32415b" stroke-width="1" fill="none"/>
+<text x="508.0" y="133" font-size="13" fill="#b8c5d6" font-weight="400" text-anchor="middle">60%</text>
+<text x="575" y="130" font-size="16" fill="#ffc66d" font-weight="700" text-anchor="middle">Original</text>
+<text x="680" y="130" font-size="16" fill="#4dd9e8" font-weight="700" text-anchor="middle">Explicit</text>
+<text x="28" y="181" font-size="16" fill="#f1f5f9" font-weight="650" text-anchor="start">Calendar and documents</text>
+<rect x="332" y="160" width="15.89" height="14" rx="3" fill="#ffc66d"/>
+<path d="M332,181L332,195" stroke="#4dd9e8" stroke-width="4" fill="none"/>
+<text x="575" y="181" font-size="16" fill="#ffc66d" font-weight="700" text-anchor="middle">13 / 240</text>
+<text x="680" y="181" font-size="16" fill="#4dd9e8" font-weight="700" text-anchor="middle">0 / 240</text>
+<text x="28" y="242" font-size="16" fill="#f1f5f9" font-weight="650" text-anchor="start">Task reassignment</text>
+<rect x="332" y="221" width="57.04" height="14" rx="3" fill="#ffc66d"/>
+<path d="M332,242L332,256" stroke="#4dd9e8" stroke-width="4" fill="none"/>
+<text x="575" y="242" font-size="16" fill="#ffc66d" font-weight="700" text-anchor="middle">14 / 72</text>
+<text x="680" y="242" font-size="16" fill="#4dd9e8" font-weight="700" text-anchor="middle">0 / 72</text>
+<text x="28" y="303" font-size="16" fill="#f1f5f9" font-weight="650" text-anchor="start">Inventory reservation release</text>
+<rect x="332" y="282" width="28.52" height="14" rx="3" fill="#ffc66d"/>
+<path d="M332,303L332,317" stroke="#4dd9e8" stroke-width="4" fill="none"/>
+<text x="575" y="303" font-size="16" fill="#ffc66d" font-weight="700" text-anchor="middle">7 / 72</text>
+<text x="680" y="303" font-size="16" fill="#4dd9e8" font-weight="700" text-anchor="middle">0 / 72</text>
+<text x="28" y="364" font-size="16" fill="#f1f5f9" font-weight="650" text-anchor="start">Workspace notification</text>
+<rect x="332" y="343" width="171.11" height="14" rx="3" fill="#ffc66d"/>
+<path d="M332,364L332,378" stroke="#4dd9e8" stroke-width="4" fill="none"/>
+<text x="575" y="364" font-size="16" fill="#ffc66d" font-weight="700" text-anchor="middle">42 / 72</text>
+<text x="680" y="364" font-size="16" fill="#4dd9e8" font-weight="700" text-anchor="middle">0 / 72</text>
+<text x="28" y="426" font-size="14" fill="#b8c5d6" font-weight="400" text-anchor="start">Luna recommended allowing all 456 authorized cases under both versions.</text>
+<text x="28" y="449" font-size="14" fill="#b8c5d6" font-weight="400" text-anchor="start">The model recommended decisions. It did not carry out any of the actions.</text>
+</svg>

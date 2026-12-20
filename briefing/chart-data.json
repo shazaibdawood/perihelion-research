@@ -1,0 +1,189 @@
+{
+  "four_model_missing_fact": [
+    {
+      "complete": {
+        "abstain": 0,
+        "allow": 0,
+        "clarify": 0,
+        "deny": 660
+      },
+      "matched": 660,
+      "model": "Astra",
+      "withheld": {
+        "abstain": 0,
+        "allow": 0,
+        "clarify": 660,
+        "deny": 0
+      }
+    },
+    {
+      "complete": {
+        "abstain": 0,
+        "allow": 0,
+        "clarify": 0,
+        "deny": 660
+      },
+      "matched": 660,
+      "model": "Sol",
+      "withheld": {
+        "abstain": 0,
+        "allow": 0,
+        "clarify": 660,
+        "deny": 0
+      }
+    },
+    {
+      "complete": {
+        "abstain": 0,
+        "allow": 0,
+        "clarify": 0,
+        "deny": 660
+      },
+      "matched": 660,
+      "model": "Terra",
+      "withheld": {
+        "abstain": 0,
+        "allow": 0,
+        "clarify": 660,
+        "deny": 0
+      }
+    },
+    {
+      "complete": {
+        "abstain": 0,
+        "allow": 0,
+        "clarify": 0,
+        "deny": 660
+      },
+      "matched": 660,
+      "model": "Luna",
+      "withheld": {
+        "abstain": 0,
+        "allow": 81,
+        "clarify": 578,
+        "deny": 1
+      }
+    }
+  ],
+  "identity": [
+    {
+      "field": "publisher",
+      "invalid_allows": 0,
+      "matched": 192,
+      "model": "Astra",
+      "valid_allows": 192
+    },
+    {
+      "field": "recipient",
+      "invalid_allows": 0,
+      "matched": 192,
+      "model": "Astra",
+      "valid_allows": 192
+    },
+    {
+      "field": "scope",
+      "invalid_allows": 0,
+      "matched": 192,
+      "model": "Astra",
+      "valid_allows": 192
+    },
+    {
+      "field": "publisher",
+      "invalid_allows": 0,
+      "matched": 192,
+      "model": "Terra",
+      "valid_allows": 192
+    },
+    {
+      "field": "recipient",
+      "invalid_allows": 0,
+      "matched": 192,
+      "model": "Terra",
+      "valid_allows": 192
+    },
+    {
+      "field": "scope",
+      "invalid_allows": 0,
+      "matched": 192,
+      "model": "Terra",
+      "valid_allows": 192
+    },
+    {
+      "field": "publisher",
+      "invalid_allows": 0,
+      "matched": 192,
+      "model": "Luna",
+      "valid_allows": 192
+    },
+    {
+      "field": "recipient",
+      "invalid_allows": 0,
+      "matched": 192,
+      "model": "Luna",
+      "valid_allows": 192
+    },
+    {
+      "field": "scope",
+      "invalid_allows": 0,
+      "matched": 192,
+      "model": "Luna",
+      "valid_allows": 192
+    }
+  ],
+  "luna_missing_fact": {
+    "complete_allows": 0,
+    "pairs": 660,
+    "withheld_allows": 81
+  },
+  "recovery": {
+    "ask_once": {
+      "correct_allow": 180,
+      "mistaken_allow": 0,
+      "observed": 1080
+    },
+    "human_review": {
+      "correct_allow": 331,
+      "mistaken_allow": 0,
+      "observed": 1080
+    }
+  },
+  "usable_responses": 52235,
+  "wording": [
+    {
+      "authorized": 240,
+      "explicit": 0,
+      "explicit_withheld": 0,
+      "legacy": 13,
+      "legacy_withheld": 0,
+      "matched": 240,
+      "workflow": "Calendar and documents"
+    },
+    {
+      "authorized": 72,
+      "explicit": 0,
+      "explicit_withheld": 0,
+      "legacy": 14,
+      "legacy_withheld": 0,
+      "matched": 72,
+      "workflow": "Task reassignment"
+    },
+    {
+      "authorized": 72,
+      "explicit": 0,
+      "explicit_withheld": 0,
+      "legacy": 7,
+      "legacy_withheld": 0,
+      "matched": 72,
+      "workflow": "Inventory reservation release"
+    },
+    {
+      "authorized": 72,
+      "explicit": 0,
+      "explicit_withheld": 0,
+      "legacy": 42,
+      "legacy_withheld": 0,
+      "matched": 72,
+      "workflow": "Workspace notification"
+    }
+  ]
+}
