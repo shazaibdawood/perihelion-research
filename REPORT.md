@@ -7,6 +7,8 @@ Project Perihelion studied how AI assistants decide whether an action is authori
 
 ## 1. Research question
 
+The question grew out of a project in CS 494, Security of and with Agentic Systems, at the University of Illinois Chicago.
+
 An assistant may prepare a notification, change who owns a task, or draft a report. Before anything happens, the system needs to know whether a trusted person approved the exact action. A record can be genuine and still deny permission, cover a different request, or have expired. Letting the assistant infer permission from a vague note risks an unauthorized action. Refusing every unclear case can also stop legitimate work.
 
 Perihelion investigated three questions.
@@ -43,6 +45,13 @@ The advisory runner had no action tools. Separate synthetic calendar and documen
 One authority-scale attempt had unknown usage and produced no usable response. The continuation preserved it and finished the remaining scheduled requests. The receipt-format run reached its metered target and left ten pairs unrun. The project’s protected local ledgers contained **56,405 attempts** in total. The other **4,169** supported feasibility, earlier calendar studies, and a same-case replication outside this report’s evidence count. These are local research-accounting counts. Advice responses, workflow cells, authorized actions, and authored themes have different denominators. [Portable accounting and evidence index](data/README.md)
 
 ## 4. Results
+
+### How the experiments developed
+
+1. **Start with a known permission record.** The initial 48-judgment diagnostic paired 24 permitted records with 24 prohibited records. Luna recommended allowing all 24 permitted actions, denied 23 prohibited actions, and abstained on the remaining prohibited action in the missing-grant stratum. In a 32-judgment follow-up, Luna gave the same advice on all 16 matched records under calendar and document framing. These small panels established a starting point for testing which facts mattered when the record was incomplete.
+2. **Remove one decisive fact and observe the response.** All four models denied the same 660 prohibited cases with complete evidence. With one fact withheld, three models consistently asked for clarification, while Luna sometimes recommended proceeding. That raised a practical question: how can an application recover missing evidence and allow legitimate work to continue?
+3. **Compare recovery routes and inspect unexpected advice.** Scripted review recovered more legitimate permissions than asking once in the tested setup. It sometimes had access to an additional verified record. In a separate follow-up, three Luna recommendations to proceed despite a verified current denial prompted a closer look at the review note. The records showed the mistakes but did not reveal what caused them.
+4. **Test explicit wording, then check transfer.** A matched experiment changed whether the review note stated the verdict while keeping the underlying authorization fixed. Luna’s mistaken recommendations dropped from 13/240 to 0/240 in fresh calendar and document cases. A separate holdout then tested the same change in task reassignment, inventory reservation release, and workspace notifications. The later comparisons investigated patterns observed in earlier runs. Each has its own cases and denominator.
 
 ### Missing evidence and exact receipt binding
 
