@@ -1,6 +1,6 @@
 # Project Perihelion briefing
 
-[Download the eight-slide PowerPoint](project-perihelion.pptx). It introduces the permission problem, compares models on matched cases, and explains why an application should verify authority before acting. The figures tie each result to a specific study and denominator. Open PowerPoint’s Notes pane or Presenter View for the plain-language walkthrough on every slide.
+[Download the 12-slide PowerPoint](project-perihelion.pptx). It introduces the permission problem, compares models on matched cases, and explains why an application should verify authority before acting. Slides 9–12 add [color-coded workflow diagrams and the four-setting comparison](architecture.md). Open PowerPoint’s Notes pane or Presenter View for the plain-language walkthrough on every slide.
 
 ## Charts
 
@@ -30,7 +30,7 @@ python -B briefing/build_figures.py --check
 
 To regenerate, omit `--check`. GitHub Actions verifies the chart data, tracked SVG bytes, slide count, and plotted values in the saved PowerPoint.
 
-To rebuild the slides with the Codex presentation runtime, set `PERIHELION_RUNTIME_MODULES` to the bundled Node packages directory and run the following using its Node executable. The draft PowerPoint and eight PNG previews are written to the build directory. Layout and content are reproducible from the source. The PowerPoint package may differ byte-for-byte between exports.
+To rebuild the slides with the Codex presentation runtime, set `PERIHELION_RUNTIME_MODULES` to the bundled Node packages directory and run the following using its Node executable. The draft PowerPoint and twelve PNG previews are written to the build directory. Layout and content are reproducible from the source. The PowerPoint package may differ byte-for-byte between exports.
 
 ```sh
 node briefing/build_presentation.mjs .presentation_build-briefing

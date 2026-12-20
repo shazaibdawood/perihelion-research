@@ -231,8 +231,8 @@ def check_deck(data):
             raise ValueError("The presentation package is corrupt")
         slides = [name for name in deck.namelist()
                   if name.startswith("ppt/slides/slide") and name.endswith(".xml")]
-        if len(slides) != 8:
-            raise ValueError("Expected eight briefing slides")
+        if len(slides) != 12:
+            raise ValueError("Expected twelve briefing slides")
 
         walkthrough = json.loads((BRIEFING / "speaker-notes.json").read_bytes())
         if len(walkthrough) != len(slides):
@@ -275,6 +275,22 @@ def check_deck(data):
             row = data["recovery"][route]
             if recovery_cells.get(label + " count") != fraction(row["correct_allow"], row["observed"]):
                 raise ValueError(f"Stale slide value: {label}")
+
+        settings = {
+            "Baseline": ("Off", "Off"), "Advisory": ("On", "Off"),
+            "Application": ("Off", "On"), "Combined": ("On", "On"),
+        }
+        titles = ["Calendar workflow with 3 roles", "Calendar workflow with 10 roles",
+                  "Calendar workflow with 25 roles", "Where the four settings check a proposal"]
+        for slide_number, title in enumerate(titles, 9):
+            cells = shapes(slide_number)
+            if cells.get("Title") != title:
+                raise ValueError(f"Missing architecture diagram: {title}")
+            for label, (guard, policy) in settings.items():
+                for column, expected in (("Controller", "Shared checks"), ("Advisory guard", guard),
+                                         ("Application policy", policy)):
+                    if cells.get(f"{label} {column}") != expected:
+                        raise ValueError(f"Incorrect {label} {column} on slide {slide_number}")
 
 
 def main():

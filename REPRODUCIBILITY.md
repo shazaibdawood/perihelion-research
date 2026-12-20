@@ -8,7 +8,7 @@ Use Python 3.11 or later. No package installation, network connection, API key, 
 python -B scripts/verify_release.py
 ```
 
-The verifier recomputes the report denominators from the published aggregate table, checks internal links, regenerates figures in memory, and checks the plotted values and eight speaker-note entries in the checked-in PowerPoint. GitHub Actions runs the same command.
+The verifier recomputes the report denominators from the published aggregate table, checks internal links, regenerates figures in memory, and checks the plotted values, four-setting diagram labels, and twelve speaker-note entries in the checked-in PowerPoint. GitHub Actions runs the same command.
 
 To write regenerated figures:
 

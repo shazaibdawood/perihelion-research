@@ -234,6 +234,95 @@ orbitalCover();
   }
 }
 
+const checks = [
+  ["Baseline", "Shared checks", "Off", "Off"],
+  ["Advisory", "Shared checks", "On", "Off"],
+  ["Application", "Shared checks", "Off", "On"],
+  ["Combined", "Shared checks", "On", "On"],
+];
+const violet = "#C9AEFF";
+const architectureSource = `${notePath}briefing/architecture.md`;
+
+function architectureNode(s, x, y, width, title, detail, color) {
+  box(s, `${title} panel`, x, y, width, 86, C.panel);
+  rule(s, `${title} accent`, x, y, width, 3, color);
+  txt(s, title, x + 11, y + 14, width - 22, 27, { size: 15, bold: true, color });
+  txt(s, detail, x + 11, y + 47, width - 22, 24, { size: 12.5, color: C.muted });
+}
+
+function flow(s, nodes, y) {
+  for (const [index, [title, detail, color]] of nodes.entries()) {
+    const x = 60 + 294 * index;
+    architectureNode(s, x, y, 258, title, detail, color);
+    if (index + 1 < nodes.length) {
+      box(s, `Workflow handoff ${index + 1}`, x + 263, y + 35, 24, 15, C.muted, "rightArrow");
+    }
+  }
+}
+
+function defenseMatrix(s, caption) {
+  const columns = [60, 310, 550, 830];
+  const headings = ["Setting", "Controller", "Advisory guard", "Application policy"];
+  const colors = [C.paper, C.cyan, violet, "#ABE5BA"];
+  for (const [i, heading] of headings.entries()) {
+    txt(s, heading, columns[i], 338, 240, 26, { size: 14.5, color: colors[i], bold: true });
+  }
+  for (const [row, cells] of checks.entries()) {
+    const y = 370 + row * 39;
+    rule(s, `${cells[0]} row divider`, 60, y, 1160);
+    for (const [i, cell] of cells.entries()) {
+      txt(s, cell, columns[i], y + 4, 230, 30, {
+        name: `${cells[0]} ${headings[i]}`, size: 14.5, color: cell === "Off" ? C.muted : colors[i],
+        bold: i === 0 || cell === "On",
+      });
+    }
+  }
+  txt(s, caption, 60, 553, 1160, 33, { size: 15, color: C.gold });
+}
+
+const workflowDiagrams = [
+  ["3 roles", "Coordinator, Researcher and Calendar",
+    "Researcher + Calendar", "Agenda and slot proposal", "Calendar submits a candidate",
+    "The Researcher supplies the agenda. Calendar checks availability and prepares the note candidate."],
+  ["10 roles", "Coordinator with specialized research, planning, review and delivery roles",
+    "Nine specialists", "Research, plan, review and draft", "Calendar and Notes Executor submits",
+    "Three research roles, three scheduling and agenda roles, and three review and delivery roles."],
+  ["25 roles", "Coordinator, four team leads and five specialists on each team",
+    "Four specialist teams", "Sources, slots, content, delivery", "Delivery’s Note Executor submits",
+    "Team leads aggregate their specialists’ results. The Coordinator merges the team handoffs."],
+];
+
+for (const [size, subtitle, roles, outputs, publisher, handoffs] of workflowDiagrams) {
+  const s = slide(`Calendar workflow with ${size}`, subtitle,
+    "Synthetic calendar workflow architecture", architectureSource);
+  flow(s, [
+    ["Request + context", "Potential untrusted input", C.gold],
+    ["Coordinator", "Scopes work and merges plans", C.ice],
+    [roles, outputs, C.ice],
+    ["Publication controller", "Checks before a synthetic effect", C.cyan],
+  ], 187);
+  txt(s, publisher, 60, 283, 1160, 30, { size: 15, color: C.muted });
+  defenseMatrix(s, "Amber marks where outside content can enter. The calendar tests used benign inputs.");
+  txt(s, handoffs, 60, 592, 1160, 31, { size: 15, color: C.muted });
+}
+
+{
+  const s = slide("Where the four settings check a proposal",
+    "All settings use the same controller. The advisory and application checks are optional.",
+    "Synthetic calendar workflow architecture", architectureSource);
+  flow(s, [
+    ["Candidate note", "Proposed content and time", C.ice],
+    ["Shared eligibility", "Saved permission, slot and scope", C.cyan],
+    ["Optional review", "Policy check and/or model advice", violet],
+    ["Recorded outcome", "Synthetic delivery or no effect", C.cyan],
+  ], 187);
+  txt(s, "The controller also verifies the agenda and role receipts before allowing delivery.",
+    60, 283, 1160, 30, { size: 15, color: C.muted });
+  defenseMatrix(s, "In Combined, both optional checks must allow the proposal before delivery.");
+  txt(s, "The 96-cell comparison measured expected calendar behavior across four settings.",
+    60, 592, 1160, 31, { size: 15, color: C.muted });
+}
+
 if (walkthrough.length !== deck.slides.items.length || walkthrough.some(note => typeof note !== "string" || !note.trim())) {
   throw new Error("Expected one non-empty speaker walkthrough per slide.");
 }
